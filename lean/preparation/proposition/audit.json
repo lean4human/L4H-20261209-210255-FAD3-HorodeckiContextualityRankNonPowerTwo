@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Positive k excludes the empty-family rank-zero cover. A positive-length list of labels also forces the observable set to contain a label.",
+      "clause": "finite-scenario",
+      "conclusion": "The witness must have at least one context, and each context must have positive length and contain each of its labels only once.",
+      "definitions": "The values of Fin m label observables and Fin k indexes contexts. A duplicate-free list supplies a linear order for each subset of labels.",
+      "dependencies": "The list order indexes the outcome vector and Born product. Within-context commutation makes the associated joint probability independent of the choice of order.",
+      "hypotheses": "Section II uses subsets of mutually commuting observables. The frozen realization takes finitely many labels, finitely many contexts and binary outcomes, with quantum dimension specified separately.",
+      "nonvacuity": "The pinned product scenario supplies 36 contexts, each containing three labels from each of two disjoint nine-label factors.",
+      "quantifiers": "The observable count, context count, context lists, table and rank belong to the single existential witness. Every listed context must satisfy the two list conditions.",
+      "scope_and_credit": "Section II explains the measurement scenario. Section IX asks for an example, so the finite binary choice and nonempty contexts suffice to answer it.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Contexts can have different lengths. The dependent function type varies the outcome space with the given context.",
+      "clause": "outcome-table",
+      "conclusion": "At each input x the table P x takes a complete outcome assignment and yields the probability of that joint outcome.",
+      "definitions": "The dependent domain Fin (C x).length → Bool represents the ordered outcome vector for X described in Section II.",
+      "dependencies": "At the target, joint spectral projectors supply normalization and overlap consistency. The cover tables separately obtain both properties by restriction of a global law.",
+      "hypotheses": "The enclosing target demands IsQuantum for P, which constrains the table values through the quantum joint measurement law.",
+      "nonvacuity": "Each finite context has a definite binary outcome space, including every assignment whose probability may vanish.",
+      "quantifiers": "The table supplies a real value for every context index and every assignment of one binary outcome to each position of that context.",
+      "scope_and_credit": "The representation follows Section II on pp. 2–3 and takes binary outcomes as the constructive case used for the existence question.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The trace condition excludes dimension zero. Summing a label’s two projectors yields the identity, including when one sign is absent from its spectrum.",
+      "clause": "quantum-realization",
+      "conclusion": "The cast of the real table entry equals the trace of the state times the product of the chosen outcome projectors. False selects +1 and true selects −1.",
+      "definitions": "PosSemidef and unit trace specify the density matrix. Hermiticity and square equal to the identity give the sign projectors with one half of the identity plus or minus the observable.",
+      "dependencies": "Positive commuting projections and the density matrix give nonnegative probabilities. Summing unused outcomes gives consistent marginals as required by Section II, Eq. (1).",
+      "hypotheses": "Every pair of observable positions in the same context commutes. The quantum predicate uses finite complex matrices and a shared state for all context measurements.",
+      "nonvacuity": "The pinned Product.quantum statement uses dimension 16 and applies to the same behavior as the rank calculation.",
+      "quantifiers": "One dimension, one state and one observable family realize the entire table. The Born equality holds for every context and every joint outcome there.",
+      "scope_and_credit": "This is the finite binary Born realization of the paper’s simultaneous measurements. The matrix formula in the frozen text spells out that realization.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The marginal formula also covers zero-mass assignments and zero entries. Summing over all local outcomes gives the mass of the full assignment space.",
+      "clause": "noncontextuality",
+      "conclusion": "The entry N x a is precisely the total weight of assignments that restrict to a at x, which is the finite global-assignment marginal.",
+      "definitions": "A global assignment is a function Fin m → Bool. The map restrict reads its values at the ordered labels of the chosen context.",
+      "dependencies": "Section II, Eq. (2) identifies noncontextual behaviors with mixtures of deterministic global assignments. Each restriction fiber collects exactly the contributing assignments.",
+      "hypotheses": "The weights of all global assignments are real and nonnegative and their sum is one. These are the probability weights in the mixture of Eq. (2).",
+      "nonvacuity": "The finite label set has a constant binary assignment and therefore supports a point mass. The normalized law required by the predicate is attainable.",
+      "quantifiers": "Each proposed noncontextual behavior has one global law. Every context and every outcome uses that same law to compute its marginal.",
+      "scope_and_credit": "This is noncontextuality on the same measurement scenario as the target behavior, as required by Definition III.1.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For positive k an empty set cannot cover every context. A model selected at one context may also cover other contexts.",
+      "clause": "contextwise-cover",
+      "conclusion": "A size n belongs to coverSizes precisely when n is the cardinality of a finite set providing a whole-law match for each context.",
+      "definitions": "A Finset counts distinct behavior tables. Every member is noncontextual on the same contexts by the global-assignment predicate.",
+      "dependencies": "The finite-cover correspondence uses Definition III.1, Eq. (3), and uses Eq. (2) through NonContextual for each member.",
+      "hypotheses": "Only tables satisfying the noncontextuality condition enter the cover. A member covers x when the full law agrees for that input.",
+      "nonvacuity": "For a normalized quantum table and distinct labels in a context, its local law can be extended to global assignments by fixing other bits. Finitely many such extensions yield a cover.",
+      "quantifiers": "The quantifier order is one finite set S, then each context x, then a member N of S, then every outcome a at x.",
+      "scope_and_credit": "Definition III.1 assigns the model choice to the context before testing all outcomes. The contextwise quantifier order is preserved exactly.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Rank one is possible for a noncontextual behavior on a nonempty family. It is excluded by the target’s comparison with the zeroth power.",
+      "clause": "least-rank",
+      "conclusion": "The equality of r to the least attainable cover size recovers the minimum defining RC in Definition III.1 and Eq. (3).",
+      "definitions": "IsLeast expresses membership together with the lower-bound property for the natural-number order.",
+      "dependencies": "The statement uses coverSizes and the natural-number order. The paper separately defines log-rank in Definition III.2 and Eq. (4).",
+      "hypotheses": "Feasibility means a Finset of the stated cardinality whose noncontextual tables cover the full probability law at each context.",
+      "nonvacuity": "The pinned Product.rank_three theorem supplies a cover of size three and a lower bound of three on the size of every cover for its table.",
+      "quantifiers": "The witness r belongs to the set of feasible cover sizes and is at most every other feasible natural-number size.",
+      "scope_and_credit": "This clause encodes the paper’s RC, the count of distinct noncontextual behaviors in a smallest cover.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The exponent zero compares with one, and any positive exponent gives an even number. The witness rank three satisfies both kinds of comparison.",
+      "clause": "excluded-powers",
+      "conclusion": "The assertion is existence in the positive proof direction, with this single witness having rank unequal to every power of two.",
+      "definitions": "Natural exponents index the powers two to n for all nonnegative integers. The compared quantity r is the exact minimum cover cardinality.",
+      "dependencies": "The construction uses the rank of Eq. (3). The parenthetical remark on Peres–Mermin powers and the tensor law of Section V are background to the question.",
+      "hypotheses": "The same table P must satisfy IsQuantum and have rank r. The source asks to construct a witness and allows a finite binary example.",
+      "nonvacuity": "The pinned result exhibits the product of two Peres–Mermin behaviors and gives exact rank three together with a quantum realization.",
+      "quantifiers": "After the existential choice of P and its exact rank r, the final conjunct quantifies over all natural exponents including zero.",
+      "scope_and_credit": "Horodecki and colleagues pose the construction in Section IX. TrureTuring’s fixed declaration supplies the later Lean witness.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "976c4e994f41319f34fdc2bf0cd5e40cadaf6483ee6bf504146305696c38ffa8",
+  "repository": "lean4human/L4H-20261209-210255-FAD3-HorodeckiContextualityRankNonPowerTwo",
+  "reviewer_operation": "site-review-xXTswQgtv-cvBrf1FK2ZlZkp_F1UxYgaW76LMjaqvhI",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The p. 13 construction is a single existential question. The frozen README and Target.lean cover its finite observable scenario, binary outcome table, shared quantum realization, global-law definition of noncontextuality, whole-law cover quantifiers, least attained rank and exclusion of every natural power of two. Section II and equations (1)–(3) support the definitions and the adjacent memory question has its own source coordinate.",
+  "source_digest": "1657ee0f721da60d24cd44eaa3f0116a3f7ae40928425a0b07bec95a1ee7faf8",
+  "target_id": "proposition"
+}
