@@ -9,5 +9,41 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261209-210255-FAD3-HorodeckiContextualityRankNonPowerTwo",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Construct a quantum behavior $P$ whose rank of contextuality $\\operatorname{RC}(P)$ differs from $2^n$ for every integer $n\\ge 0$. It suffices to give a finite-dimensional realization with binary outcomes and a nonempty finite family of nonempty contexts.",
+          "title": "A quantum behavior with contextuality rank not a power of two",
+          "value": "The question asks which simulation-memory sizes can occur for quantum behaviors. A single example outside the powers of two shows that the least number of noncontextual models needed for exact contextwise simulation need not be a power of two."
+        },
+        "zh": {
+          "statement": "构造一个量子行为 $P$，使其语境性秩 $\\operatorname{RC}(P)$ 对每个整数 $n\\ge 0$ 都不等于 $2^n$。给出一个有限维、二值输出的实现即可，其中有有限多个语境，至少有一个语境，且每个语境都非空。",
+          "title": "构造语境性秩不是二的幂的量子行为",
+          "value": "这道题考察量子行为所需的模拟记忆规模。找到一个秩不是二的幂的例子，就能说明精确逐语境模拟所需的最少非语境模型数可以超出二的幂。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Karol Horodecki",
+          "Jingfang Zhou",
+          "Maciej Stankiewicz",
+          "Roberto Salazar",
+          "Pawel Horodecki",
+          "Robert Raussendorf",
+          "Ryszard Horodecki",
+          "Ravishankar Ramanathan",
+          "Emily Tyhurst"
+        ],
+        "locator": "§ IX, “Concluding Remarks,” p. 13 (PDF p. 13), right column, final paragraph before Acknowledgments, first sentence, beginning “Finally, it would be interesting to construct a quantum behavior”.",
+        "path": "README.md",
+        "prior_credit": "Horodecki et al. posed the question in the 2022 preprint. The TrureTuring team supplied a finite-dimensional Lean construction by taking two copies of the Peres–Mermin behavior and showing their product has rank exactly three.",
+        "revision": "8c7423e579c3c684196cbdaec2ac27bcc91db851",
+        "sha256": "1657ee0f721da60d24cd44eaa3f0116a3f7ae40928425a0b07bec95a1ee7faf8"
+      },
+      "state": "preparing",
+      "target_digest": "fa97be8379abd4a2f5b83ae361482c7401e94a771f450ada81d84f5859f58bb6"
+    }
+  }
 }
