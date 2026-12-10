@@ -24,6 +24,30 @@
           "value": "这道题考察量子行为所需的模拟记忆规模。找到一个秩不是二的幂的例子，就能说明精确逐语境模拟所需的最少非语境模型数可以超出二的幂。"
         }
       },
+      "review": {
+        "boundary_cases": "The context count and each context length are positive. A nonempty context prevents an empty cover. The natural exponent range includes zero, and the density matrix trace condition excludes dimension zero.",
+        "correspondence": {
+          "conclusion": "There exist a quantum behavior and its attained minimum cover cardinality r with r unequal to two to the power n for every natural number n.",
+          "correspondence": "The Lean predicates follow the frozen joint law, global-assignment marginal and contextwise cover. IsLeast enforces both a cover of the stated size and the lower bound. The final universal exclusion follows the quantifier order in the frozen statement.",
+          "definitions": "Section II specifies contexts of mutually commuting observables and the global-assignment model in Eq. (2). Definition III.1 and Eq. (3) give the least contextwise cover size.",
+          "hypotheses": "The existential witness has finitely many binary observables and a nonempty finite family of nonempty, duplicate-free contexts. Hermitian involutions, within-context commutation and a trace-one positive state specify the finite-dimensional quantum realization.",
+          "reviewer": "site-review-xXTswQgtv-cvBrf1FK2ZlZkp_F1UxYgaW76LMjaqvhI",
+          "scope": "A witness in this finite binary class answers the p. 13 construction question. The next sentence on memory of contextuality and the practical database question are independent of this construction.",
+          "source_statement": "Section IX, p. 13, right column, final paragraph before Acknowledgments, first sentence, requests a quantum behavior whose rank of contextuality is different from the powers of two."
+        },
+        "dependencies": "Read the arXiv v1 proposal in Section IX together with Section II and Definition III.1. The fixed Lean target defines the predicates with Mathlib. The later proof cites the pinned TrureTuring product witness.",
+        "domains": "The variables range over finite observable labels, finite ordered contexts, Boolean outcome assignments, real probabilities and finite complex matrices. Cover sizes and powers use natural numbers.",
+        "evidence": {
+          "audit_sha256": "062bd17f41740e6658138c3a6c352e79faad1671d22ba4f00f3a9bdd481e0c22",
+          "owner_pull_request": 1,
+          "proposal_sha256": "976c4e994f41319f34fdc2bf0cd5e40cadaf6483ee6bf504146305696c38ffa8"
+        },
+        "nonvacuity": "The fixed upstream witness has 18 labels, 36 contexts of six measurements, a 16-dimensional realization and attained minimum cover size three.",
+        "preparer": "site-publication-8c7423e579c3c684196cbdaec2ac27bcc91db851",
+        "reviewer": "site-review-xXTswQgtv-cvBrf1FK2ZlZkp_F1UxYgaW76LMjaqvhI",
+        "source_sha256": "1657ee0f721da60d24cd44eaa3f0116a3f7ae40928425a0b07bec95a1ee7faf8",
+        "target_digest": "fa97be8379abd4a2f5b83ae361482c7401e94a771f450ada81d84f5859f58bb6"
+      },
       "source": {
         "authors": [
           "Karol Horodecki",
@@ -42,7 +66,7 @@
         "revision": "8c7423e579c3c684196cbdaec2ac27bcc91db851",
         "sha256": "1657ee0f721da60d24cd44eaa3f0116a3f7ae40928425a0b07bec95a1ee7faf8"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "fa97be8379abd4a2f5b83ae361482c7401e94a771f450ada81d84f5859f58bb6"
     }
   }

@@ -1,0 +1,119 @@
+{
+  "clauses": [
+    {
+      "excerpt": "It suffices to give a finite-dimensional realization with binary outcomes and a nonempty finite family of nonempty contexts.",
+      "id": "finite-scenario",
+      "lean_fragment": "  ∃ (m k : ℕ) (C : Fin k → List (Fin m)) (P : HorodeckiRank.Behavior C) (r : ℕ),\n    0 < k ∧ (∀ x, (C x).Nodup ∧ 0 < (C x).length) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "In the finite binary formulation, $V$ is the set of observable labels and each context $X$ lists distinct labels in $V$ in a chosen order. The behavior $P(a\\mid X)$ gives the joint outcome law for each context.",
+      "id": "outcome-table",
+      "lean_fragment": "abbrev HorodeckiRank.Behavior {k m : ℕ} (C : Fin k → List (Fin m)) :=\n  (x : Fin k) → (Fin (C x).length → Bool) → ℝ",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A quantum realization uses a complex density matrix $\\rho$ and Hermitian involutions $O_v$ that commute within each context. Encode the signs $+1,-1$ by the bits $0,1$, respectively. The Born probabilities are\n\n$$\nP(a\\mid X)=\\operatorname{tr}\\!\\left(\\rho \\prod_{v\\in X}\\frac{I+(-1)^{a_v}O_v}{2}\\right).\n$$",
+      "id": "quantum-realization",
+      "lean_fragment": "  ∃ (d : ℕ) (ρ : Matrix (Fin d) (Fin d) ℂ) (O : Fin m → Matrix (Fin d) (Fin d) ℂ),\n    ρ.PosSemidef ∧ ρ.trace = 1 ∧\n    (∀ v, (O v).IsHermitian ∧ O v * O v = 1) ∧\n    (∀ x i j, Commute (O ((C x).get i)) (O ((C x).get j))) ∧\n    (∀ x a, (P x a : ℂ) = (ρ *\n      (List.ofFn fun i => (1 / 2 : ℂ) •\n        (1 + (if a i then -1 else 1 : ℂ) • O ((C x).get i))).prod).trace)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A noncontextual behavior $N$ on the same scenario is given by the marginals of a single probability law on global assignments $g\\colon V\\to\\{0,1\\}$.",
+      "id": "noncontextuality",
+      "lean_fragment": "  exact ∃ μ : (Fin m → Bool) → ℝ,\n    (∀ g, 0 ≤ μ g) ∧\n    (∑ g, μ g = 1) ∧\n    (∀ x a, N x a = ∑ g with HorodeckiRank.restrict C x g = a, μ g)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The rank $\\operatorname{RC}(P)$ is the least cardinality of a finite set $S$ of such behaviors for which every context $X$ has some $N\\in S$ satisfying $N(a\\mid X)=P(a\\mid X)$ for all outcomes $a$ at $X$. The chosen $N$ can depend on $X$.",
+      "id": "contextwise-cover",
+      "lean_fragment": "  {n | ∃ S : Finset (HorodeckiRank.Behavior C), S.card = n ∧\n    (∀ N ∈ S, HorodeckiRank.NonContextual C N) ∧\n    ∀ x, ∃ N ∈ S, ∀ a, N x a = P x a}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The rank $\\operatorname{RC}(P)$ is the least cardinality of a finite set $S$ of such behaviors for which every context $X$ has some $N\\in S$ satisfying $N(a\\mid X)=P(a\\mid X)$ for all outcomes $a$ at $X$.",
+      "id": "least-rank",
+      "lean_fragment": "  IsLeast (HorodeckiRank.coverSizes C P) r",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Construct a quantum behavior $P$ whose rank of contextuality $\\operatorname{RC}(P)$ differs from $2^n$ for every integer $n\\ge 0$.",
+      "id": "excluded-powers",
+      "lean_fragment": "    HorodeckiRank.IsQuantum C P ∧ HorodeckiRank.IsRankOfContextuality C P r ∧\n    ∀ n : ℕ, r ≠ 2 ^ n",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-8c7423e579c3c684196cbdaec2ac27bcc91db851",
+  "reading": {
+    "en": {
+      "contribution": "The target expresses the construction as existence of a finite binary quantum behavior whose exact minimum cover size avoids every power of two. The source review checks that encoding against the preprint and records the later Lean witness separately.",
+      "credit": "Karol Horodecki and eight coauthors posed the question in Section IX of arXiv:2205.10307v1, dated 20 May 2022. Their Definition III.1 specifies the rank. TrureTuring supplied the subsequent Lean witness of rank three in its fixed result declaration.",
+      "motivation": "The minimum number of noncontextual models needed for exact simulation context by context has a direct interpretation as the number of simulator states. The question asks whether a quantum behavior can realize a value outside the powers of two.",
+      "statement": "Construct a quantum behavior $P$ whose rank of contextuality $\\operatorname{RC}(P)$ differs from $2^n$ for every integer $n\\ge 0$. It suffices to give a finite-dimensional realization with binary outcomes and a nonempty finite family of nonempty contexts.",
+      "title": "A quantum behavior with contextuality rank not a power of two"
+    },
+    "zh": {
+      "contribution": "冻结命题把原题写成有限二值量子行为的存在命题，要求精确最小覆盖数避开所有二的幂。本次来源审核把量词和定义逐项对回预印本，并记录后续 Lean 解答的出处。",
+      "credit": "Karol Horodecki 等九位作者在 2022 年 5 月 20 日的 arXiv:2205.10307v1 第 IX 节提出构造问题，在定义 III.1 给出语境性秩。TrureTuring 的固定声明 result 给出后续的秩三 Lean 见证。",
+      "motivation": "逐语境精确模拟所需的最少非语境模型数对应模拟器的状态数。论文询问这个数能否在某个量子行为上取到二的幂以外的值。",
+      "statement": "构造一个量子行为 $P$，使其语境性秩 $\\operatorname{RC}(P)$ 对每个整数 $n\\ge 0$ 都不等于 $2^n$。给出一个有限维、二值输出的实现即可，其中有有限多个语境，至少有一个语境，且每个语境都非空。",
+      "title": "构造语境性秩不是二的幂的量子行为"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-210255-FAD3-HorodeckiContextualityRankNonPowerTwo",
+  "review_scope": {
+    "boundary_cases": "The context count and each context length are positive. A nonempty context prevents an empty cover. The natural exponent range includes zero, and the density matrix trace condition excludes dimension zero.",
+    "correspondence": {
+      "conclusion": "There exist a quantum behavior and its attained minimum cover cardinality r with r unequal to two to the power n for every natural number n.",
+      "correspondence": "The Lean predicates follow the frozen joint law, global-assignment marginal and contextwise cover. IsLeast enforces both a cover of the stated size and the lower bound. The final universal exclusion follows the quantifier order in the frozen statement.",
+      "definitions": "Section II specifies contexts of mutually commuting observables and the global-assignment model in Eq. (2). Definition III.1 and Eq. (3) give the least contextwise cover size.",
+      "hypotheses": "The existential witness has finitely many binary observables and a nonempty finite family of nonempty, duplicate-free contexts. Hermitian involutions, within-context commutation and a trace-one positive state specify the finite-dimensional quantum realization.",
+      "reviewer": "site-review-xXTswQgtv-cvBrf1FK2ZlZkp_F1UxYgaW76LMjaqvhI",
+      "scope": "A witness in this finite binary class answers the p. 13 construction question. The next sentence on memory of contextuality and the practical database question are independent of this construction.",
+      "source_statement": "Section IX, p. 13, right column, final paragraph before Acknowledgments, first sentence, requests a quantum behavior whose rank of contextuality is different from the powers of two."
+    },
+    "dependencies": "Read the arXiv v1 proposal in Section IX together with Section II and Definition III.1. The fixed Lean target defines the predicates with Mathlib. The later proof cites the pinned TrureTuring product witness.",
+    "domains": "The variables range over finite observable labels, finite ordered contexts, Boolean outcome assignments, real probabilities and finite complex matrices. Cover sizes and powers use natural numbers.",
+    "nonvacuity": "The fixed upstream witness has 18 labels, 36 contexts of six measurements, a 16-dimensional realization and attained minimum cover size three.",
+    "preparer": "site-publication-8c7423e579c3c684196cbdaec2ac27bcc91db851",
+    "reviewer": "site-review-xXTswQgtv-cvBrf1FK2ZlZkp_F1UxYgaW76LMjaqvhI",
+    "source_sha256": "1657ee0f721da60d24cd44eaa3f0116a3f7ae40928425a0b07bec95a1ee7faf8",
+    "target_digest": "fa97be8379abd4a2f5b83ae361482c7401e94a771f450ada81d84f5859f58bb6"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Karol Horodecki",
+      "Jingfang Zhou",
+      "Maciej Stankiewicz",
+      "Roberto Salazar",
+      "Pawel Horodecki",
+      "Robert Raussendorf",
+      "Ryszard Horodecki",
+      "Ravishankar Ramanathan",
+      "Emily Tyhurst"
+    ],
+    "locator": "§ IX, “Concluding Remarks,” p. 13 (PDF p. 13), right column, final paragraph before Acknowledgments, first sentence, beginning “Finally, it would be interesting to construct a quantum behavior”.",
+    "path": "README.md",
+    "prior_credit": "Horodecki et al. posed the question in the 2022 preprint. The TrureTuring team supplied a finite-dimensional Lean construction by taking two copies of the Peres–Mermin behavior and showing their product has rank exactly three.",
+    "revision": "8c7423e579c3c684196cbdaec2ac27bcc91db851",
+    "sha256": "1657ee0f721da60d24cd44eaa3f0116a3f7ae40928425a0b07bec95a1ee7faf8"
+  },
+  "source_digest": "1657ee0f721da60d24cd44eaa3f0116a3f7ae40928425a0b07bec95a1ee7faf8",
+  "sources": {
+    "README.md": {
+      "sha256": "1657ee0f721da60d24cd44eaa3f0116a3f7ae40928425a0b07bec95a1ee7faf8"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped BigOperators ComplexOrder Classical\n\n/-- A table of real values indexed by a context and its string of binary outcomes. -/\nabbrev HorodeckiRank.Behavior {k m : ℕ} (C : Fin k → List (Fin m)) :=\n  (x : Fin k) → (Fin (C x).length → Bool) → ℝ\n\n/-- Restrict a global binary assignment to an ordered context. -/\ndef HorodeckiRank.restrict {k m : ℕ} (C : Fin k → List (Fin m))\n    (x : Fin k) (g : Fin m → Bool) : Fin (C x).length → Bool :=\n  fun i => g ((C x).get i)\n\n/-- Equation (2): every context table is a marginal of one global law. -/\ndef HorodeckiRank.NonContextual {k m : ℕ} (C : Fin k → List (Fin m))\n    (N : HorodeckiRank.Behavior C) : Prop := by\n  classical\n  exact ∃ μ : (Fin m → Bool) → ℝ,\n    (∀ g, 0 ≤ μ g) ∧\n    (∑ g, μ g = 1) ∧\n    (∀ x a, N x a = ∑ g with HorodeckiRank.restrict C x g = a, μ g)\n\n/-- Equation (3): each context is covered by one model on all its outcomes. -/\ndef HorodeckiRank.coverSizes {k m : ℕ} (C : Fin k → List (Fin m))\n    (P : HorodeckiRank.Behavior C) : Set ℕ :=\n  {n | ∃ S : Finset (HorodeckiRank.Behavior C), S.card = n ∧\n    (∀ N ∈ S, HorodeckiRank.NonContextual C N) ∧\n    ∀ x, ∃ N ∈ S, ∀ a, N x a = P x a}\n\n/-- Attainment and minimality of the cover cardinality. -/\ndef HorodeckiRank.IsRankOfContextuality {k m : ℕ} (C : Fin k → List (Fin m))\n    (P : HorodeckiRank.Behavior C) (r : ℕ) : Prop :=\n  IsLeast (HorodeckiRank.coverSizes C P) r\n\n/-- Finite-dimensional Born rule for commuting dichotomic observables in each context. -/\ndef HorodeckiRank.IsQuantum {k m : ℕ} (C : Fin k → List (Fin m))\n    (P : HorodeckiRank.Behavior C) : Prop :=\n  ∃ (d : ℕ) (ρ : Matrix (Fin d) (Fin d) ℂ) (O : Fin m → Matrix (Fin d) (Fin d) ℂ),\n    ρ.PosSemidef ∧ ρ.trace = 1 ∧\n    (∀ v, (O v).IsHermitian ∧ O v * O v = 1) ∧\n    (∀ x i j, Commute (O ((C x).get i)) (O ((C x).get j))) ∧\n    (∀ x a, (P x a : ℂ) = (ρ *\n      (List.ofFn fun i => (1 / 2 : ℂ) •\n        (1 + (if a i then -1 else 1 : ℂ) • O ((C x).get i))).prod).trace)\n\n/-- Section IX: construct a quantum behavior of non-power-of-two contextuality rank. -/\ndef wishpool_target_prop : Prop :=\n  ∃ (m k : ℕ) (C : Fin k → List (Fin m)) (P : HorodeckiRank.Behavior C) (r : ℕ),\n    0 < k ∧ (∀ x, (C x).Nodup ∧ 0 < (C x).length) ∧\n    HorodeckiRank.IsQuantum C P ∧ HorodeckiRank.IsRankOfContextuality C P r ∧\n    ∀ n : ℕ, r ≠ 2 ^ n\n",
+    "state": "preparing",
+    "target_digest": "fa97be8379abd4a2f5b83ae361482c7401e94a771f450ada81d84f5859f58bb6"
+  },
+  "target_id": "proposition"
+}
